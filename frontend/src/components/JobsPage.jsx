@@ -80,7 +80,7 @@ const JobsPage = () => {
     }
 
     // Category filter
-    if (selectedCategory) {
+    if (selectedCategory && selectedCategory !== "all") {
       filtered = filtered.filter(job => job.job_category === selectedCategory);
     }
 

@@ -156,10 +156,19 @@ def verify_token(credentials: HTTPAuthorizationCredentials = Depends(security)):
         raise HTTPException(status_code=401, detail="Invalid authentication credentials")
 
 def hash_password(password: str) -> str:
-    return pwd_context.hash(password)
+    """Simple password hashing for MVP"""
+    salt = secrets.token_hex(16)
+    pwd_hash = hashlib.sha256((password + salt).encode()).hexdigest()
+    return f"{salt}${pwd_hash}"
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    return pwd_context.verify(plain_password, hashed_password)
+    """Verify password against hash"""
+    try:
+        salt, stored_hash = hashed_password.split('$')
+        pwd_hash = hashlib.sha256((plain_password + salt).encode()).hexdigest()
+        return pwd_hash == stored_hash
+    except:
+        return False
 
 def calculate_distance(addr1: Address, addr2: Address) -> Optional[float]:
     """Calculate distance between two addresses in kilometers"""

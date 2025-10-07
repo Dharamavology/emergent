@@ -262,25 +262,73 @@ const AuthPage = () => {
                   <RadioGroup
                     value={registerForm.user_type}
                     onValueChange={(value) => updateRegisterForm('user_type', value)}
-                    className="grid grid-cols-2 gap-4"
+                    className="grid grid-cols-2 gap-6"
                   >
-                    <div className="space-y-2">
-                      <div className="flex items-center space-x-2 border rounded-lg p-4 hover:bg-blue-50 cursor-pointer">
-                        <RadioGroupItem value="worker" id="worker" />
-                        <Label htmlFor="worker" className="cursor-pointer flex-1">
-                          <div className="font-medium">Worker</div>
+                    <div className="relative">
+                      <input
+                        type="radio"
+                        id="worker"
+                        name="user_type"
+                        value="worker"
+                        checked={registerForm.user_type === 'worker'}
+                        onChange={(e) => updateRegisterForm('user_type', e.target.value)}
+                        className="absolute opacity-0 w-0 h-0"
+                      />
+                      <label 
+                        htmlFor="worker" 
+                        className={`flex items-start space-x-3 border-2 rounded-lg p-4 cursor-pointer transition-all ${
+                          registerForm.user_type === 'worker' 
+                            ? 'border-blue-500 bg-blue-50' 
+                            : 'border-gray-200 hover:bg-blue-25'
+                        }`}
+                      >
+                        <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center mt-0.5 ${
+                          registerForm.user_type === 'worker' 
+                            ? 'border-blue-500 bg-blue-500' 
+                            : 'border-gray-300'
+                        }`}>
+                          {registerForm.user_type === 'worker' && (
+                            <div className="w-2 h-2 rounded-full bg-white"></div>
+                          )}
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-gray-900">Worker</div>
                           <div className="text-sm text-gray-600">Looking for jobs</div>
-                        </Label>
-                      </div>
+                        </div>
+                      </label>
                     </div>
-                    <div className="space-y-2">
-                      <div className="flex items-center space-x-2 border rounded-lg p-4 hover:bg-cyan-50 cursor-pointer">
-                        <RadioGroupItem value="employer" id="employer" />
-                        <Label htmlFor="employer" className="cursor-pointer flex-1">
-                          <div className="font-medium">Employer</div>
+                    <div className="relative">
+                      <input
+                        type="radio"
+                        id="employer"
+                        name="user_type"
+                        value="employer"
+                        checked={registerForm.user_type === 'employer'}
+                        onChange={(e) => updateRegisterForm('user_type', e.target.value)}
+                        className="absolute opacity-0 w-0 h-0"
+                      />
+                      <label 
+                        htmlFor="employer" 
+                        className={`flex items-start space-x-3 border-2 rounded-lg p-4 cursor-pointer transition-all ${
+                          registerForm.user_type === 'employer' 
+                            ? 'border-cyan-500 bg-cyan-50' 
+                            : 'border-gray-200 hover:bg-cyan-25'
+                        }`}
+                      >
+                        <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center mt-0.5 ${
+                          registerForm.user_type === 'employer' 
+                            ? 'border-cyan-500 bg-cyan-500' 
+                            : 'border-gray-300'
+                        }`}>
+                          {registerForm.user_type === 'employer' && (
+                            <div className="w-2 h-2 rounded-full bg-white"></div>
+                          )}
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-gray-900">Employer</div>
                           <div className="text-sm text-gray-600">Hiring workers</div>
-                        </Label>
-                      </div>
+                        </div>
+                      </label>
                     </div>
                   </RadioGroup>
                 </div>

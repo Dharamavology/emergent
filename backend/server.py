@@ -37,6 +37,9 @@ JWT_EXPIRATION_HOURS = 24
 # Security
 security = HTTPBearer()
 
+# Password hashing
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
 # Job Categories
 JOB_CATEGORIES = [
     "Construction & Labor", "Cleaning Services", "Delivery & Transportation", 

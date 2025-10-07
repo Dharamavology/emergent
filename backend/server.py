@@ -11,7 +11,7 @@ from typing import List, Optional, Dict, Any
 import uuid
 from datetime import datetime, timedelta, timezone
 import jwt
-from passlib.hash import bcrypt
+from passlib.context import CryptContext
 import pymongo
 from geopy.distance import geodesic
 

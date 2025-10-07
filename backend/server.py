@@ -37,8 +37,8 @@ JWT_EXPIRATION_HOURS = 24
 # Security
 security = HTTPBearer()
 
-# Password hashing
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+# Password hashing - Simple approach for MVP
+import secrets
 
 # Job Categories
 JOB_CATEGORIES = [
